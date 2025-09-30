@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IFC.js Minimal Viewer</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    canvas { display: block; }
+    #file-input {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <input type="file" id="file-input" accept=".ifc" />
+
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
+
+  <!-- IFC.js -->
+  <script src="https://unpkg.com/web-ifc-viewer@1.0.174/dist/ifc-viewer-api.js"></script>
+
+  <script>
+    // Set up scene
+    const container = document.body;
+    const viewer = new IfcViewerAPI({ container, backgroundColor: new THREE.Color(0xffffff) });
+
+    // Add grid and axes
+    viewer.axes.setAxes();
+    viewer.grid.setGrid();
+
+    // File input
+    const input = document.getElementById("file-input");
+    input.addEventListener("change", async (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const url = URL.createObjectURL(file);
+        await viewer.IFC.loadIfcUrl(url);
+      }
+    });
+  </script>
+</body>
+</html>
